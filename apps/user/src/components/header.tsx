@@ -1,5 +1,6 @@
 import { useAuth } from '@/hooks/useAuth';
 import { GraduationCap } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { Button } from './button';
 
 type Tab = {
@@ -10,15 +11,15 @@ type Tab = {
 const tab: Tab[] = [
   {
     label: 'Home',
-    href: '#home'
+    href: '/home'
   },
   {
     label: 'Find Tutors',
-    href: '#find-tutors'
+    href: '/find-tutors'
   },
   {
     label: 'Resources',
-    href: '#resources'
+    href: '/resources'
   }
 ];
 
@@ -29,6 +30,7 @@ type HeaderProps = {
 
 export const Header = ({ handleSignIn, handleRegister }: HeaderProps) => {
   const { userRole } = useAuth();
+  const router = useRouter();
   return (
     <>
       <header className="bg-white shadow-sm border-b">
@@ -47,7 +49,8 @@ export const Header = ({ handleSignIn, handleRegister }: HeaderProps) => {
               {tab.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  // href={item.href}
+                  onClick={() => router.push(item.href)}
                   className="text-gray-600 hover:text-blue-600 transition-colors"
                 >
                   {item.label}

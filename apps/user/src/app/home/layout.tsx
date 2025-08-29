@@ -1,20 +1,22 @@
 'use client';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
+import { useRouter } from 'next/navigation';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const handleSignIn = () => {
-    console.log('Sign In');
+    router.push('/home/login');
   };
 
   const handleRegister = () => {
-    console.log('Register');
+    router.push('/home/register');
   };
 
   return (
-    <div>
+    <div className="flex flex-col min-h-screen">
       <Header handleSignIn={handleSignIn} handleRegister={handleRegister} />
-      <div className="h-dvh">{children}</div>
+      <main className="flex-grow">{children}</main>
       <Footer />
     </div>
   );
