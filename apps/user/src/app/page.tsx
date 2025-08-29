@@ -1,16 +1,16 @@
-import { User } from '@/core/apis/user';
+'use client';
 
-export default function Home() {
-  const user: User = {
-    id: 1,
-    name: 'John Doe',
-    email: 'john@example.com'
-  };
+import { useAuth } from '@/hooks/useAuth';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
-  return (
-    <div>
-      <h1>Welcome, {user.name}!</h1>
-      <p>Email: {user.email}</p>
-    </div>
-  );
+export default function Main() {
+  const router = useRouter();
+  const { userRole } = useAuth();
+
+  useEffect(() => {
+    if (userRole === 'guest') {
+      router.push('/home');
+    }
+  }, [userRole, router]);
 }
