@@ -55,7 +55,7 @@ export const Header = ({ handleSignIn, handleRegister }: HeaderProps) => {
                     key={item.href}
                     // href={item.href}
                     onClick={() => router.push(item.href)}
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
+                    className="text-gray-600 hover:text-blue-600 transition-colors cursor-pointer"
                   >
                     {item.label}
                   </a>
