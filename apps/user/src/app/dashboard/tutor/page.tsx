@@ -1,39 +1,30 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@/components/card';
-import { Badge } from '@/components/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/tabs';
+import { Badge } from '@/components/badge';
+import { Button } from '@/components/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/card';
 import { Switch } from '@/components/switch';
 import {
-  Calendar,
-  Clock,
-  DollarSign,
-  Star,
-  Users,
-  TrendingUp,
-  BookOpen,
-  Video,
-  MessageCircle,
-  Upload,
-  GraduationCap,
-  Settings,
   Bell,
-  LogOut,
+  BookOpen,
+  Calendar,
   CheckCircle,
-  AlertCircle,
+  Clock,
+  Eye,
   FileText,
-  Eye
+  GraduationCap,
+  LogOut,
+  MessageCircle,
+  Settings,
+  Star,
+  TrendingUp,
+  Upload,
+  Users,
+  Video
 } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function TutorDashboard() {
   const [isAvailable, setIsAvailable] = useState(true);
@@ -507,10 +498,12 @@ export default function TutorDashboard() {
                   <Calendar className="w-4 h-4 mr-2" />
                   Set Availability
                 </Button>
-                <Button variant="outline" className="w-full">
-                  <MessageCircle className="w-4 h-4 mr-2" />
-                  Messages
-                </Button>
+                <Link href="tutor/messages">
+                  <Button variant="outline" className="w-full">
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Messages
+                  </Button>
+                </Link>
                 <Button variant="outline" className="w-full">
                   <TrendingUp className="w-4 h-4 mr-2" />
                   View Analytics
