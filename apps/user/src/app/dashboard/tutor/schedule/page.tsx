@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
 import {
   Card,
@@ -10,22 +9,22 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/card';
-import { Badge } from '@/components/badge';
-import { Switch } from '@/components/switch';
 import { Label } from '@/components/label';
+import { Switch } from '@/components/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/tabs';
-import { Calendar } from '@/components/calendar';
+import { format } from 'date-fns';
 import {
   ArrowLeft,
-  Clock,
-  Plus,
   Calendar as CalendarIcon,
-  Settings,
-  Eye,
   CheckCircle,
+  Clock,
+  Eye,
+  Plus,
+  Settings,
   XCircle
 } from 'lucide-react';
-import { format } from 'date-fns';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function TutorSchedule() {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(
@@ -190,9 +189,6 @@ export default function TutorSchedule() {
                               </div>
                             </div>
                             <div className="text-right">
-                              <p className="font-semibold text-green-600">
-                                ${booking.rate}
-                              </p>
                               <Badge variant="secondary">Pending</Badge>
                             </div>
                           </div>
@@ -235,63 +231,156 @@ export default function TutorSchedule() {
               <TabsContent value="today" className="space-y-6">
                 <Card>
                   <CardHeader>
-                    <CardTitle>
-                      Today's Schedule - {format(new Date(), 'PPPP')}
+                    <CardTitle className="flex items-center space-x-2">
+                      <Clock className="w-5 h-5 text-green-600" />
+                      <span>
+                        Today's Schedule - {format(new Date(), 'PPPP')}
+                      </span>
                     </CardTitle>
                     <CardDescription>
                       Your sessions and available slots for today
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       {todaysSchedule.map((slot, index) => (
                         <div
                           key={slot.id || index}
-                          className="flex items-center justify-between p-4 border rounded-lg"
+                          className={`p-4 border rounded-lg transition-all duration-200 ${
+                            slot.status === 'confirmed'
+                              ? 'border-blue-200 bg-blue-50/30'
+                              : slot.status === 'available'
+                              ? 'border-green-200 bg-green-50/30'
+                              : 'border-gray-200 bg-gray-50/30'
+                          }`}
                         >
-                          <div className="flex items-center space-x-4">
-                            <div className="flex items-center space-x-2">
-                              <Clock className="w-4 h-4 text-gray-400" />
-                              <span className="font-medium">{slot.time}</span>
-                            </div>
-                            {slot.student && (
-                              <div>
-                                <p className="font-semibold text-gray-900">
-                                  {slot.student}
-                                </p>
-                                <p className="text-sm text-gray-600">
-                                  {slot.subject}
-                                </p>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-4">
+                              <div
+                                className={`flex items-center space-x-2 px-3 py-1 rounded-full ${
+                                  slot.status === 'confirmed'
+                                    ? 'bg-blue-100 text-blue-700'
+                                    : slot.status === 'available'
+                                    ? 'bg-green-100 text-green-700'
+                                    : 'bg-gray-100 text-gray-700'
+                                }`}
+                              >
+                                <Clock className="w-4 h-4" />
+                                <span className="font-semibold text-sm">
+                                  {slot.time}
+                                </span>
                               </div>
-                            )}
-                          </div>
+                              {slot.student ? (
+                                <div>
+                                  <p className="font-semibold text-gray-900">
+                                    {slot.student}
+                                  </p>
+                                  <p className="text-sm text-gray-600">
+                                    {slot.subject}
+                                  </p>
+                                </div>
+                              ) : (
+                                <div>
+                                  <p className="font-medium text-gray-700">
+                                    Available Slot
+                                  </p>
+                                  <p className="text-sm text-gray-500">
+                                    Open for booking
+                                  </p>
+                                </div>
+                              )}
+                            </div>
 
-                          <div className="flex items-center space-x-2">
-                            <Badge
-                              variant={
-                                slot.status === 'confirmed'
-                                  ? 'default'
-                                  : slot.status === 'available'
-                                  ? 'secondary'
-                                  : 'outline'
-                              }
-                            >
-                              {slot.status}
-                            </Badge>
+                            <div className="flex items-center space-x-2">
+                              <Badge
+                                variant={
+                                  slot.status === 'confirmed'
+                                    ? 'default'
+                                    : slot.status === 'available'
+                                    ? 'secondary'
+                                    : 'outline'
+                                }
+                                className={
+                                  slot.status === 'confirmed'
+                                    ? 'bg-blue-600 text-white'
+                                    : slot.status === 'available'
+                                    ? 'bg-green-100 text-green-800 border-green-300'
+                                    : ''
+                                }
+                              >
+                                {slot.status}
+                              </Badge>
 
-                            {slot.student && (
-                              <Link href={slot.sessionLink || '#'}>
+                              {slot.student ? (
+                                <Link href={slot.sessionLink || '#'}>
+                                  <Button
+                                    size="sm"
+                                    className="bg-green-600 hover:bg-green-700"
+                                  >
+                                    Start Session
+                                  </Button>
+                                </Link>
+                              ) : (
                                 <Button
                                   size="sm"
-                                  className="bg-green-600 hover:bg-green-700"
+                                  variant="outline"
+                                  className="text-green-600 border-green-300 hover:bg-green-50"
                                 >
-                                  Start Session
+                                  Block Time
                                 </Button>
-                              </Link>
-                            )}
+                              )}
+                            </div>
                           </div>
+
+                          {slot.student && (
+                            <div className="mt-3 pt-3 border-t border-blue-200">
+                              <div className="flex items-center justify-between text-sm">
+                                <div className="flex items-center space-x-4 text-blue-700">
+                                  <span>
+                                    Session Duration:{' '}
+                                    {slot.time.split(' - ')[1]}
+                                  </span>
+                                  <span>Subject: {slot.subject}</span>
+                                </div>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="text-blue-600 hover:text-blue-700"
+                                >
+                                  View Details
+                                </Button>
+                              </div>
+                            </div>
+                          )}
                         </div>
                       ))}
+                    </div>
+
+                    <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-green-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h4 className="font-medium text-gray-900">
+                            Schedule Summary
+                          </h4>
+                          <p className="text-sm text-gray-600">
+                            {todaysSchedule.filter((s) => s.student).length}{' '}
+                            confirmed sessions •{' '}
+                            {
+                              todaysSchedule.filter(
+                                (s) => s.status === 'available'
+                              ).length
+                            }{' '}
+                            available slots
+                          </p>
+                        </div>
+                        <Button
+                          size="sm"
+                          className="bg-blue-600 hover:bg-blue-700"
+                        >
+                          <Plus className="w-4 h-4 mr-2" />
+                          Add Slot
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -300,47 +389,116 @@ export default function TutorSchedule() {
               <TabsContent value="weekly" className="space-y-6">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Weekly Availability</CardTitle>
+                    <CardTitle className="flex items-center space-x-2">
+                      <CalendarIcon className="w-5 h-5 text-purple-600" />
+                      <span>Weekly Availability</span>
+                    </CardTitle>
                     <CardDescription>
-                      Set your regular weekly schedule
+                      Set your regular weekly schedule and time slots
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       {Object.entries(weeklySchedule).map(([day, schedule]) => (
                         <div
                           key={day}
-                          className="flex items-center justify-between p-4 border rounded-lg"
+                          className={`p-4 border rounded-lg transition-all duration-200 ${
+                            schedule.enabled
+                              ? 'border-green-200 bg-green-50/30'
+                              : 'border-gray-200 bg-gray-50/30'
+                          }`}
                         >
-                          <div className="flex items-center space-x-4">
-                            <div className="w-20">
-                              <span className="font-medium capitalize">
-                                {day}
-                              </span>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-4">
+                              <div className="w-24">
+                                <span
+                                  className={`font-semibold capitalize ${
+                                    schedule.enabled
+                                      ? 'text-green-800'
+                                      : 'text-gray-500'
+                                  }`}
+                                >
+                                  {day}
+                                </span>
+                              </div>
+                              <Switch
+                                checked={schedule.enabled}
+                                onCheckedChange={() => {
+                                  // Handle schedule toggle
+                                }}
+                              />
                             </div>
-                            <Switch
-                              checked={schedule.enabled}
-                              onCheckedChange={() => {
-                                // Handle schedule toggle
-                              }}
-                            />
+
+                            <div className="flex items-center space-x-2">
+                              {schedule.enabled ? (
+                                <>
+                                  <div className="flex flex-wrap gap-2">
+                                    {schedule.slots.map((slot, index) => (
+                                      <Badge
+                                        key={index}
+                                        variant="outline"
+                                        className="bg-green-100 text-green-800 border-green-300"
+                                      >
+                                        {slot}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="ml-2"
+                                  >
+                                    <Settings className="w-4 h-4 mr-1" />
+                                    Edit
+                                  </Button>
+                                </>
+                              ) : (
+                                <span className="text-sm text-gray-500 italic">
+                                  Not available
+                                </span>
+                              )}
+                            </div>
                           </div>
 
-                          {schedule.enabled && (
-                            <div className="flex items-center space-x-2">
-                              {schedule.slots.map((slot, index) => (
-                                <Badge key={index} variant="outline">
-                                  {slot}
-                                </Badge>
-                              ))}
-                              <Button size="sm" variant="outline">
-                                <Settings className="w-4 h-4 mr-1" />
-                                Edit
-                              </Button>
+                          {schedule.enabled && schedule.slots.length > 0 && (
+                            <div className="mt-3 pt-3 border-t border-green-200">
+                              <div className="flex items-center space-x-2 text-sm text-green-700">
+                                <Clock className="w-4 h-4" />
+                                <span>
+                                  {schedule.slots.length} time slot
+                                  {schedule.slots.length > 1 ? 's' : ''}{' '}
+                                  available
+                                </span>
+                              </div>
                             </div>
                           )}
                         </div>
                       ))}
+                    </div>
+
+                    <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <Plus className="w-4 h-4 text-blue-600" />
+                        <span className="font-medium text-blue-900">
+                          Quick Actions
+                        </span>
+                      </div>
+                      <div className="flex space-x-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="text-blue-600 border-blue-300"
+                        >
+                          Copy to Next Week
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="text-blue-600 border-blue-300"
+                        >
+                          Set Default Hours
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -351,64 +509,143 @@ export default function TutorSchedule() {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Calendar */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Calendar</CardTitle>
+            {/* <Card className="shadow-sm">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center space-x-2">
+                  <CalendarIcon className="w-5 h-5 text-blue-600" />
+                  <span>Calendar</span>
+                </CardTitle>
+                <CardDescription>
+                  Select a date to view detailed schedule
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <Calendar
                   mode="single"
                   selected={selectedDate}
                   onSelect={setSelectedDate}
-                  className="rounded-md border"
+                  className="rounded-md border-0"
+                  classNames={{
+                    day: 'hover:bg-blue-50 hover:text-blue-600 transition-colors',
+                    day_selected: 'bg-blue-600 text-white hover:bg-blue-700',
+                    day_today: 'bg-blue-100 text-blue-600 font-semibold'
+                  }}
                 />
+                {selectedDate && (
+                  <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+                    <p className="text-sm font-medium text-blue-900">
+                      Selected: {format(selectedDate, 'EEEE, MMMM do, yyyy')}
+                    </p>
+                    <p className="text-xs text-blue-600 mt-1">
+                      View detailed schedule for this date
+                    </p>
+                  </div>
+                )}
               </CardContent>
-            </Card>
+            </Card> */}
 
             {/* Quick Stats */}
-            <Card>
-              <CardHeader>
-                <CardTitle>This Week</CardTitle>
+            <Card className="shadow-sm">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center space-x-2">
+                  <CheckCircle className="w-5 h-5 text-purple-600" />
+                  <span>This Week</span>
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Confirmed Sessions</span>
-                    <span className="font-semibold">8</span>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                      <span className="text-sm text-gray-700">
+                        Confirmed Sessions
+                      </span>
+                    </div>
+                    <span className="font-bold text-blue-600">8</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Available Hours</span>
-                    <span className="font-semibold">24</span>
+
+                  <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                      <span className="text-sm text-gray-700">
+                        Available Hours
+                      </span>
+                    </div>
+                    <span className="font-bold text-green-600">24</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Pending Requests</span>
-                    <span className="font-semibold text-orange-600">2</span>
+
+                  <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
+                      <span className="text-sm text-gray-700">
+                        Pending Requests
+                      </span>
+                    </div>
+                    <span className="font-bold text-orange-600">2</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Booked Hours</span>
-                    <span className="font-semibold text-green-600">12</span>
+
+                  <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                      <span className="text-sm text-gray-700">
+                        Booked Hours
+                      </span>
+                    </div>
+                    <span className="font-bold text-purple-600">12</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-gray-200">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-gray-600">Utilization Rate</span>
+                    <span className="font-semibold text-green-600">50%</span>
+                  </div>
+                  <div className="mt-2 w-full bg-gray-200 rounded-full h-2">
+                    <div
+                      className="bg-green-600 h-2 rounded-full"
+                      style={{ width: '50%' }}
+                    ></div>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             {/* Quick Actions */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+            <Card className="shadow-sm">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center space-x-2">
+                  <Settings className="w-5 h-5 text-indigo-600" />
+                  <span>Quick Actions</span>
+                </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <Button variant="outline" className="w-full justify-start">
-                  <CalendarIcon className="w-4 h-4 mr-2" />
-                  Block Time Off
+              <CardContent className="space-y-3">
+                <Button
+                  variant="outline"
+                  className="w-full justify-start hover:bg-blue-50 hover:border-blue-300"
+                >
+                  <CalendarIcon className="w-4 h-4 mr-2 text-blue-600" />
+                  <span>Block Time Off</span>
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <Settings className="w-4 h-4 mr-2" />
-                  Update Rates
+                <Button
+                  variant="outline"
+                  className="w-full justify-start hover:bg-green-50 hover:border-green-300"
+                >
+                  <Settings className="w-4 h-4 mr-2 text-green-600" />
+                  <span>Update Rates</span>
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <Eye className="w-4 h-4 mr-2" />
-                  View Public Profile
+                <Button
+                  variant="outline"
+                  className="w-full justify-start hover:bg-purple-50 hover:border-purple-300"
+                >
+                  <Eye className="w-4 h-4 mr-2 text-purple-600" />
+                  <span>View Public Profile</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start hover:bg-orange-50 hover:border-orange-300"
+                >
+                  <Plus className="w-4 h-4 mr-2 text-orange-600" />
+                  <span>Add Recurring Slot</span>
                 </Button>
               </CardContent>
             </Card>

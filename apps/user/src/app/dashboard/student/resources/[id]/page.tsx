@@ -26,7 +26,7 @@ import {
   User
 } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 interface Resource {
   id: number;
@@ -58,13 +58,27 @@ interface Review {
   helpful: number;
 }
 
-export default function ViewResource({ params }: { params: { id: string } }) {
+export default function ViewResource({
+  params
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const [resourceId, setResourceId] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(true);
   const [isLiked, setIsLiked] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Mock data - in real app, fetch based on params.id
+  // Handle async params
+  React.useEffect(() => {
+    params.then(({ id }) => {
+      setResourceId(id);
+      setIsLoading(false);
+    });
+  }, [params]);
+
+  // Mock data - in real app, fetch based on resourceId
   const resource: Resource = {
-    id: parseInt(params.id),
+    id: parseInt(resourceId),
     title: 'Calculus Practice Problems',
     description:
       'Comprehensive set of practice problems covering derivatives and integrals',
@@ -178,6 +192,17 @@ Each problem is designed to build upon previous concepts, ensuring a solid found
         return 'bg-gray-100 text-gray-800';
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen ">

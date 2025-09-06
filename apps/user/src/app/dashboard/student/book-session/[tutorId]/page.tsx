@@ -33,15 +33,17 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 interface BookSessionProps {
-  params: {
+  params: Promise<{
     tutorId: string;
-  };
+  }>;
 }
 
 export default function BookSession({ params }: BookSessionProps) {
+  const [tutorId, setTutorId] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState('');
@@ -52,9 +54,17 @@ export default function BookSession({ params }: BookSessionProps) {
   const [message, setMessage] = useState('');
   const [showConfirmation, setShowConfirmation] = useState(false);
 
+  // Handle async params
+  React.useEffect(() => {
+    params.then(({ tutorId }) => {
+      setTutorId(tutorId);
+      setIsLoading(false);
+    });
+  }, [params]);
+
   // Mock tutor data - in real app, fetch by tutorId
   const tutor = {
-    id: parseInt(params.tutorId),
+    id: parseInt(tutorId),
     name: 'Dr. Sarah Chen',
     subject: 'Mathematics',
     rating: 4.9,
@@ -117,6 +127,17 @@ export default function BookSession({ params }: BookSessionProps) {
       router.push('/dashboard/student/sessions');
     }, 2000);
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (showConfirmation) {
     return (

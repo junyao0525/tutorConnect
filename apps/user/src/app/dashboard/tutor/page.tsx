@@ -262,9 +262,11 @@ export default function TutorDashboard() {
                     <Calendar className="w-5 h-5 text-blue-600" />
                     <span>Upcoming Sessions</span>
                   </CardTitle>
-                  <Button variant="outline" size="sm">
-                    View Schedule
-                  </Button>
+                  <Link href="tutor/schedule">
+                    <Button variant="outline" size="sm">
+                      View Schedule
+                    </Button>
+                  </Link>
                 </div>
               </CardHeader>
               <CardContent>
@@ -385,13 +387,15 @@ export default function TutorDashboard() {
                     <BookOpen className="w-5 h-5 text-purple-600" />
                     <span>My Resources</span>
                   </CardTitle>
-                  <Button
-                    size="sm"
-                    className="bg-purple-600 hover:bg-purple-700"
-                  >
-                    <Upload className="w-4 h-4 mr-2" />
-                    Upload New
-                  </Button>
+                  <Link href={'tutor/upload'}>
+                    <Button
+                      size="sm"
+                      className="bg-purple-600 hover:bg-purple-700"
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      Upload New
+                    </Button>
+                  </Link>
                 </div>
               </CardHeader>
               <CardContent>
@@ -495,22 +499,17 @@ export default function TutorDashboard() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {/* Primary Actions */}
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Set Availability
-                </Button>
+                <Link href="tutor/schedule" className="">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    Set Availability
+                  </Button>
+                </Link>
+
                 <Link href="tutor/messages" className="my-2 block">
                   <Button variant="outline" className="w-full">
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Messages
-                  </Button>
-                </Link>
-
-                {/* Secondary Actions */}
-                <Link href="tutor/messages" className="my-2 block">
-                  <Button variant="outline" className="w-full">
-                    <TrendingUp className="w-4 h-4 mr-2" />
-                    View Analytics
                   </Button>
                 </Link>
 
