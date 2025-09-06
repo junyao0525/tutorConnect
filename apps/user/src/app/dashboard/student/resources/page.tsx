@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
 import {
   Card,
@@ -10,7 +9,6 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/card';
-import { Badge } from '@/components/badge';
 import { Input } from '@/components/input';
 import {
   Select,
@@ -21,19 +19,19 @@ import {
 } from '@/components/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/tabs';
 import {
-  Search,
-  Filter,
+  ArrowLeft,
+  BookOpen,
+  Clock,
   Download,
   Eye,
-  Play,
-  BookOpen,
   FileText,
-  Video,
-  ArrowLeft,
+  Play,
+  Search,
   Star,
-  Clock,
   Users
 } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function StudentResources() {
   const [searchTerm, setSearchTerm] = useState('');

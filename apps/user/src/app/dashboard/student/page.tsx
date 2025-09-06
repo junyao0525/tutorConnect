@@ -1,41 +1,37 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@/components/card';
-import { Badge } from '@/components/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
+import { Badge } from '@/components/badge';
+import { Button } from '@/components/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/card';
 import { Input } from '@/components/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/tabs';
 import { Progress } from '@/components/progress';
 import {
+  Bell,
   BookOpen,
+  Bot,
   Calendar,
   Clock,
-  Star,
-  Search,
-  Video,
-  MessageCircle,
   Download,
-  Play,
-  GraduationCap,
-  User,
-  LogOut,
-  Settings,
-  Bell,
   Filter,
-  TrendingUp
+  GraduationCap,
+  LibraryBig,
+  LogOut,
+  MessageCircle,
+  Play,
+  Search,
+  Settings,
+  Star,
+  TrendingUp,
+  Video
 } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export default function StudentDashboard() {
   const [searchTerm, setSearchTerm] = useState('');
+  const router = useRouter();
 
   const upcomingSessions = [
     {
@@ -250,7 +246,13 @@ export default function StudentDashboard() {
                     <Calendar className="w-5 h-5 text-blue-600" />
                     <span>Upcoming Sessions</span>
                   </CardTitle>
-                  <Button variant="outline" size="sm">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      router.push('student/sessions');
+                    }}
+                  >
                     View All
                   </Button>
                 </div>
@@ -413,13 +415,25 @@ export default function StudentDashboard() {
                     Find New Tutor
                   </Button>
                 </Link>
-                <Link href="/schedule">
+                <Link href="#">
+                  <Button variant="outline" className="w-full">
+                    <Bot className="w-4 h-4 mr-2" />
+                    AI Chat
+                  </Button>
+                </Link>
+                <Link href="student/sessions">
                   <Button variant="outline" className="w-full">
                     <Calendar className="w-4 h-4 mr-2" />
                     Schedule Session
                   </Button>
                 </Link>
-                <Link href="/messages">
+                <Link href="student/resources">
+                  <Button variant="outline" className="w-full">
+                    <LibraryBig className="w-4 h-4 mr-2" />
+                    View Resources
+                  </Button>
+                </Link>
+                <Link href="student/messages">
                   <Button variant="outline" className="w-full">
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Messages

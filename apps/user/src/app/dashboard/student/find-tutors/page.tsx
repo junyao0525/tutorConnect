@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
+import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
 import {
   Card,
@@ -10,8 +10,6 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/card';
-import { Badge } from '@/components/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
 import { Input } from '@/components/input';
 import {
   Select,
@@ -20,19 +18,18 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/select';
-import { Slider } from '@/components/slider';
 import {
-  Search,
-  Filter,
-  Star,
-  MapPin,
-  Clock,
-  Video,
-  MessageCircle,
-  Heart,
   ArrowLeft,
-  SlidersHorizontal
+  Clock,
+  Heart,
+  MapPin,
+  MessageCircle,
+  Search,
+  Star,
+  Video
 } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function FindTutors() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -132,20 +129,14 @@ export default function FindTutors() {
     const matchesSubject =
       selectedSubject === 'all' ||
       tutor.subject.toLowerCase() === selectedSubject;
-    const matchesPrice =
-      tutor.hourlyRate >= priceRange[0] && tutor.hourlyRate <= priceRange[1];
 
-    return matchesSearch && matchesSubject && matchesPrice;
+    return matchesSearch && matchesSubject;
   });
 
   const sortedTutors = [...filteredTutors].sort((a, b) => {
     switch (sortBy) {
       case 'rating':
         return b.rating - a.rating;
-      case 'price-low':
-        return a.hourlyRate - b.hourlyRate;
-      case 'price-high':
-        return b.hourlyRate - a.hourlyRate;
       case 'reviews':
         return b.reviews - a.reviews;
       default:
@@ -207,32 +198,10 @@ export default function FindTutors() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="rating">Highest Rated</SelectItem>
-                <SelectItem value="price-low">Price: Low to High</SelectItem>
-                <SelectItem value="price-high">Price: High to Low</SelectItem>
                 <SelectItem value="reviews">Most Reviews</SelectItem>
               </SelectContent>
             </Select>
           </div>
-
-          {/* Price Range Filter */}
-          <Card className="mt-4">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium">Hourly Rate</span>
-                <span className="text-sm text-gray-600">
-                  ${priceRange[0]} - ${priceRange[1]}
-                </span>
-              </div>
-              <Slider
-                value={priceRange}
-                onValueChange={setPriceRange}
-                max={150}
-                min={10}
-                step={5}
-                className="w-full"
-              />
-            </CardContent>
-          </Card>
         </div>
       </div>
 
@@ -317,12 +286,6 @@ export default function FindTutors() {
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        ${tutor.hourlyRate}
-                        <span className="text-sm text-gray-500 font-normal">
-                          /hour
-                        </span>
-                      </div>
                       <div className="text-sm text-green-600 font-medium">
                         {tutor.availability}
                       </div>

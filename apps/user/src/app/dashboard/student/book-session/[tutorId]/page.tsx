@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
+import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
+import { Calendar } from '@/components/calendar';
 import {
   Card,
   CardContent,
@@ -11,11 +11,9 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/card';
-import { Badge } from '@/components/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
 import { Input } from '@/components/input';
 import { Label } from '@/components/label';
-import { Textarea } from '@/components/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
 import {
   Select,
   SelectContent,
@@ -23,18 +21,19 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/select';
-import { Calendar } from '@/components/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
+import { Textarea } from '@/components/textarea';
+import { format } from 'date-fns';
 import {
   ArrowLeft,
-  Star,
-  Clock,
   Calendar as CalendarIcon,
-  CreditCard,
   CheckCircle,
-  MapPin
+  Clock,
+  MapPin,
+  Star
 } from 'lucide-react';
-import { format } from 'date-fns';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 interface BookSessionProps {
   params: {
@@ -106,10 +105,10 @@ export default function BookSession({ params }: BookSessionProps) {
     }
   ];
 
-  const calculateTotal = () => {
-    const hours = parseInt(duration) / 60;
-    return (tutor.hourlyRate * hours).toFixed(2);
-  };
+  // const calculateTotal = () => {
+  //   const hours = parseInt(duration) / 60;
+  //   return (tutor.hourlyRate * hours).toFixed(2);
+  // };
 
   const handleBookSession = () => {
     // Simulate booking process
@@ -303,26 +302,6 @@ export default function BookSession({ params }: BookSessionProps) {
                 )}
               </CardContent>
             </Card>
-
-            {/* Payment Method */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Payment Method</CardTitle>
-                <CardDescription>Secure payment processing</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center space-x-2 p-4 border rounded-lg">
-                  <CreditCard className="w-5 h-5 text-gray-600" />
-                  <div className="flex-1">
-                    <p className="font-medium">Credit/Debit Card</p>
-                    <p className="text-sm text-gray-500">
-                      Visa, Mastercard, American Express
-                    </p>
-                  </div>
-                  <Badge variant="secondary">Secure</Badge>
-                </div>
-              </CardContent>
-            </Card>
           </div>
 
           {/* Booking Summary */}
@@ -410,15 +389,7 @@ export default function BookSession({ params }: BookSessionProps) {
                     <span>Duration:</span>
                     <span>{duration} minutes</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Rate:</span>
-                    <span>${tutor.hourlyRate}/hour</span>
-                  </div>
                   <hr />
-                  <div className="flex justify-between font-semibold">
-                    <span>Total:</span>
-                    <span>${calculateTotal()}</span>
-                  </div>
                 </div>
 
                 <Button
@@ -426,7 +397,7 @@ export default function BookSession({ params }: BookSessionProps) {
                   onClick={handleBookSession}
                   disabled={!selectedDate || !selectedTime || !subject}
                 >
-                  Book Session - ${calculateTotal()}
+                  Book Session
                 </Button>
 
                 <p className="text-xs text-gray-500 text-center">
