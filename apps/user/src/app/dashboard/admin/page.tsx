@@ -91,8 +91,7 @@ export default function AdminDashboard() {
       date: '2024-01-15',
       duration: '60 min',
       status: 'completed',
-      rating: 5,
-      earnings: 45
+      rating: 5
     },
     {
       id: 2,
@@ -101,8 +100,7 @@ export default function AdminDashboard() {
       subject: 'Physics',
       date: '2024-01-15',
       duration: '90 min',
-      status: 'in-progress',
-      earnings: 75
+      status: 'in-progress'
     }
   ];
 
@@ -221,7 +219,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Platform Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
@@ -233,21 +231,6 @@ export default function AdminDashboard() {
                   <p className="text-blue-200 text-xs">+12% this month</p>
                 </div>
                 <Users className="w-8 h-8 text-blue-200" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-green-100 text-sm">Monthly Revenue</p>
-                  <p className="text-3xl font-bold">
-                    ${(platformStats.monthlyRevenue / 1000).toFixed(0)}K
-                  </p>
-                  <p className="text-green-200 text-xs">+8% this month</p>
-                </div>
-                <DollarSign className="w-8 h-8 text-green-200" />
               </div>
             </CardContent>
           </Card>
@@ -529,9 +512,7 @@ export default function AdminDashboard() {
                             <span className="text-sm">{session.rating}</span>
                           </div>
                         )}
-                        <span className="text-sm font-semibold text-green-600">
-                          ${session.earnings}
-                        </span>
+
                         <Button size="sm" variant="outline">
                           <Eye className="w-4 h-4 mr-2" />
                           Details

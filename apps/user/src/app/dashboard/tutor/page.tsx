@@ -73,8 +73,7 @@ export default function TutorDashboard() {
       date: 'Yesterday',
       duration: '45 min',
       rating: 5,
-      feedback: 'Excellent explanation of calculus concepts!',
-      earnings: 45
+      feedback: 'Excellent explanation of calculus concepts!'
     },
     {
       id: 2,
@@ -83,14 +82,12 @@ export default function TutorDashboard() {
       date: '2 days ago',
       duration: '60 min',
       rating: 4,
-      feedback: 'Very helpful with algebra problems.',
-      earnings: 50
+      feedback: 'Very helpful with algebra problems.'
     }
   ];
 
   const monthlyStats = {
     totalSessions: 23,
-    totalEarnings: 1150,
     averageRating: 4.8,
     totalStudents: 15,
     hoursTeaching: 34.5,
@@ -104,8 +101,7 @@ export default function TutorDashboard() {
       subject: 'Mathematics',
       preferredTime: 'Wed 3:00 PM',
       duration: '60 min',
-      message: 'Need help with calculus derivatives',
-      rate: 45
+      message: 'Need help with calculus derivatives'
     },
     {
       id: 2,
@@ -113,8 +109,7 @@ export default function TutorDashboard() {
       subject: 'Mathematics',
       preferredTime: 'Fri 1:00 PM',
       duration: '90 min',
-      message: 'Exam preparation for linear algebra',
-      rate: 50
+      message: 'Exam preparation for linear algebra'
     }
   ];
 
@@ -193,21 +188,7 @@ export default function TutorDashboard() {
         </div>
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-6 mb-8">
-          <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-green-100 text-sm">This Month</p>
-                  <p className="text-2xl font-bold">
-                    ${monthlyStats.totalEarnings}
-                  </p>
-                </div>
-                <DollarSign className="w-6 h-6 text-green-200" />
-              </div>
-            </CardContent>
-          </Card>
-
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
           <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
@@ -389,9 +370,6 @@ export default function TutorDashboard() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-semibold text-green-600">
-                            ${session.earnings}
-                          </p>
                           <p className="text-sm text-gray-500">
                             {session.duration}
                           </p>
@@ -494,9 +472,6 @@ export default function TutorDashboard() {
                             {booking.preferredTime} • {booking.duration}
                           </p>
                         </div>
-                        <p className="text-sm font-semibold text-green-600">
-                          ${booking.rate}
-                        </p>
                       </div>
                       <p className="text-xs text-gray-600 mb-3 bg-gray-50 p-2 rounded">
                         "{booking.message}"
@@ -585,10 +560,7 @@ export default function TutorDashboard() {
                     <span className="text-gray-600">Hours Taught</span>
                     <span className="font-semibold">18.5h</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Earnings</span>
-                    <span className="font-semibold text-green-600">$825</span>
-                  </div>
+
                   <div className="flex justify-between">
                     <span className="text-gray-600">Response Rate</span>
                     <span className="font-semibold">100%</span>

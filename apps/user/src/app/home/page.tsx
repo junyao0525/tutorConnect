@@ -278,12 +278,6 @@ export default function Home() {
                       ))}
                     </div>
                     <div className="flex items-center justify-between">
-                      <div className="text-2xl font-bold text-gray-900">
-                        ${tutor.hourlyRate}
-                        <span className="text-sm text-gray-500 font-normal">
-                          /hour
-                        </span>
-                      </div>
                       <div className="text-sm text-green-600 font-medium">
                         {tutor.availability}
                       </div>
