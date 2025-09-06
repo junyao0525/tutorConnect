@@ -494,24 +494,32 @@ export default function TutorDashboard() {
                 <CardTitle>Quick Actions</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
+                {/* Primary Actions */}
                 <Button className="w-full bg-blue-600 hover:bg-blue-700">
                   <Calendar className="w-4 h-4 mr-2" />
                   Set Availability
                 </Button>
-                <Link href="tutor/messages">
+                <Link href="tutor/messages" className="my-2 block">
                   <Button variant="outline" className="w-full">
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Messages
                   </Button>
                 </Link>
-                <Button variant="outline" className="w-full">
-                  <TrendingUp className="w-4 h-4 mr-2" />
-                  View Analytics
-                </Button>
-                <Button variant="outline" className="w-full">
-                  <Upload className="w-4 h-4 mr-2" />
-                  Upload Resource
-                </Button>
+
+                {/* Secondary Actions */}
+                <Link href="tutor/messages" className="my-2 block">
+                  <Button variant="outline" className="w-full">
+                    <TrendingUp className="w-4 h-4 mr-2" />
+                    View Analytics
+                  </Button>
+                </Link>
+
+                <Link href="tutor/upload" className="my-2 block">
+                  <Button variant="outline" className="w-full">
+                    <Upload className="w-4 h-4 mr-2" />
+                    Upload Resource
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
