@@ -340,10 +340,14 @@ export default function StudentResources() {
                             </>
                           )}
                         </Button>
-                        <Button variant="outline" size="sm">
-                          <Eye className="w-4 h-4 mr-2" />
-                          Preview
-                        </Button>
+                        <Link
+                          href={`/dashboard/student/resources/${resource.id}`}
+                        >
+                          <Button variant="outline" size="sm">
+                            <Eye className="w-4 h-4 mr-2" />
+                            View
+                          </Button>
+                        </Link>
                       </div>
                     </div>
                   </CardContent>
@@ -385,10 +389,14 @@ export default function StudentResources() {
                       </div>
                       <div className="flex items-center space-x-2">
                         <Badge variant="outline">{download.type}</Badge>
-                        <Button variant="outline" size="sm">
-                          <Eye className="w-4 h-4 mr-2" />
-                          Open
-                        </Button>
+                        <Link
+                          href={`/dashboard/student/resources/${download.id}`}
+                        >
+                          <Button variant="outline" size="sm">
+                            <Eye className="w-4 h-4 mr-2" />
+                            Open
+                          </Button>
+                        </Link>
                       </div>
                     </div>
                   ))}
