@@ -21,6 +21,24 @@ This README preserves the original project metadata and adds clear, developer-fr
 
 ---
 
+
+### Problem statement
+
+1. Students struggle to find affordable, personalized tutoring tailored to their learning style and pace.
+2.Tutors often have rich resources but lack effective channels to reach and engage learners.
+3.Tutors face heavy operational workloads — from lesson preparation, scheduling, and grading, to managing communication — leaving them with less time for actual teaching.
+
+---
+
+### Feature
+
+- **Real-time Chat** – Instant messaging and video call between student, tutor .
+- **AI-Assisted Chat** – Students receive on-demand answers; tutors get performance insights and teaching recommendations.  
+- **AI Knowledge Base** – Tutor-uploaded resources fuel AI-generated summaries, quizzes, and flashcards (RAG-enabled).  
+- **Hybrid Architecture** – Real-time data via Firebase; structured AI-driven search and analytics via PostgreSQL + pgvector.  
+
+---
+
 ## Quick overview
 
 This is a pnpm-managed monorepo with multiple apps and packages.
