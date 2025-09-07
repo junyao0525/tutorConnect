@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
+import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
 import {
   Card,
@@ -10,8 +10,6 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/card';
-import { Badge } from '@/components/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
 import { Input } from '@/components/input';
 import {
   Select,
@@ -21,18 +19,19 @@ import {
   SelectValue
 } from '@/components/select';
 import {
+  ArrowRight,
   BookOpen,
-  Users,
-  Clock,
-  Star,
-  Search,
+  CheckCircle,
   GraduationCap,
-  Video,
   MessageCircle,
   Palette,
-  CheckCircle,
-  ArrowRight
+  Search,
+  Star,
+  Users,
+  Video
 } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -346,7 +345,7 @@ export default function Home() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white text-white hover:bg-white hover:text-blue-600 px-8"
+                className="border-white text-blue-600 hover:bg-gray-300 hover:text-blue-600 px-8"
               >
                 Become a Tutor
               </Button>
