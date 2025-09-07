@@ -1,6 +1,6 @@
-# tutor Connection
+# tutor Connect
 
-Modern monorepo for the "tutor Connection" student-lifestyle project.
+Modern monorepo for the "tutor Connect" student-lifestyle project.
 
 This README preserves the original project metadata and adds clear, developer-friendly setup, run, and structure guidance for the monorepo and the `apps/user` Next.js frontend.
 
