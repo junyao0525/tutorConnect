@@ -25,8 +25,8 @@ This README preserves the original project metadata and adds clear, developer-fr
 ### Problem statement
 
 1. Students struggle to find affordable, personalized tutoring tailored to their learning style and pace.
-2.Tutors often have rich resources but lack effective channels to reach and engage learners.
-3.Tutors face heavy operational workloads — from lesson preparation, scheduling, and grading, to managing communication — leaving them with less time for actual teaching.
+2. Tutors often have rich resources but lack effective channels to reach and engage learners.
+3. Tutors face heavy operational workloads — from lesson preparation, scheduling, and grading, to managing communication — leaving them with less time for actual teaching.
 
 ---
 
